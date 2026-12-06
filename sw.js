@@ -3,34 +3,38 @@
  * 支持离线访问和缓存管理
  */
 
-const CACHE_NAME = 'tutorial-cache-v1';
+const CACHE_NAME = 'tutorial-cache-v2';
+const OFFLINE_PAGE = './offline.html';
+
 const STATIC_ASSETS = [
-    '/',
-    '/programming-languages-tutorial.html',
-    '/tutorial-hub.html',
-    '/tutorial-python.html',
-    '/tutorial-javascript.html',
-    '/tutorial-java.html',
-    '/tutorial-cpp.html',
-    '/tutorial-csharp.html',
-    '/tutorial-go.html',
-    '/tutorial-rust.html',
-    '/tutorial-typescript.html',
-    '/tutorial-php.html',
-    '/tutorial-swift.html',
-    '/tutorial-style.css',
-    '/tutorial-features.css',
-    '/tutorial-common.js'
+    './',
+    './programming-languages-tutorial.html',
+    './tutorial-hub.html',
+    './tutorial-style.css',
+    './tutorial-features.css',
+    './tutorial-extensions.css',
+    './tutorial-advanced.css',
+    './tutorial-common.js',
+    './tutorial-extensions.js',
+    './tutorial-advanced.js',
+    './manifest.json',
+    './offline.html',
+    './language-versions.html',
+    './rosetta-compare.html',
+    './language-popularity.html',
+    './data/language-versions.json',
+    './data/rosetta.json',
+    './data/language-popularity.json'
 ];
 
 // 安装事件 - 预缓存静态资源
+// 使用 allSettled，单个资源缺失不会导致整个安装失败
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then((cache) => {
-                console.log('预缓存静态资源');
-                return cache.addAll(STATIC_ASSETS);
-            })
+            .then((cache) => Promise.allSettled(
+                STATIC_ASSETS.map((url) => cache.add(url))
+            ))
             .then(() => self.skipWaiting())
     );
 });
@@ -48,29 +52,25 @@ self.addEventListener('activate', (event) => {
     );
 });
 
-// 请求拦截 - 缓存优先策略
+// 请求拦截 - 缓存优先，失败时回退离线页
 self.addEventListener('fetch', (event) => {
-    // 只缓存GET请求
     if (event.request.method !== 'GET') return;
-    
+
     event.respondWith(
         caches.match(event.request)
             .then((cachedResponse) => {
-                // 如果有缓存，返回缓存
                 if (cachedResponse) {
-                    // 同时在后台更新缓存
+                    // 后台更新缓存，不阻塞响应
                     fetchAndUpdate(event.request);
                     return cachedResponse;
                 }
-                
-                // 没有缓存，从网络获取
                 return fetchAndCache(event.request);
             })
             .catch(() => {
-                // 网络失败，返回离线页面
-                if (event.request.destination === 'document') {
-                    return caches.match('/offline.html');
+                if (event.request.mode === 'navigate') {
+                    return caches.match(OFFLINE_PAGE);
                 }
+                return new Response('', { status: 504, statusText: 'Offline' });
             })
     );
 });
@@ -79,17 +79,15 @@ self.addEventListener('fetch', (event) => {
 async function fetchAndCache(request) {
     try {
         const response = await fetch(request);
-        
-        // 检查响应是否有效
+
         if (!response || response.status !== 200 || response.type !== 'basic') {
             return response;
         }
-        
-        // 克隆响应并缓存
+
         const responseToCache = response.clone();
         const cache = await caches.open(CACHE_NAME);
         cache.put(request, responseToCache);
-        
+
         return response;
     } catch (error) {
         console.log('Fetch failed:', error);
@@ -101,9 +99,8 @@ async function fetchAndCache(request) {
 async function fetchAndUpdate(request) {
     try {
         const response = await fetch(request);
-        
         if (!response || response.status !== 200) return;
-        
+
         const cache = await caches.open(CACHE_NAME);
         cache.put(request, response);
     } catch (error) {
@@ -117,7 +114,7 @@ self.addEventListener('message', (event) => {
     if (event.data === 'skipWaiting') {
         self.skipWaiting();
     }
-    
+
     if (event.data === 'clearCache') {
         caches.delete(CACHE_NAME).then(() => {
             console.log('Cache cleared');
@@ -141,8 +138,8 @@ async function syncProgress() {
 self.addEventListener('push', (event) => {
     const options = {
         body: event.data?.text() || '该继续学习啦！',
-        icon: '/favicon.ico',
-        badge: '/badge.png',
+        icon: './favicon.ico',
+        badge: './badge.png',
         vibrate: [100, 50, 100],
         data: {
             dateOfArrival: Date.now(),
@@ -153,7 +150,7 @@ self.addEventListener('push', (event) => {
             { action: 'close', title: '稍后' }
         ]
     };
-    
+
     event.waitUntil(
         self.registration.showNotification('学习提醒', options)
     );
@@ -162,10 +159,10 @@ self.addEventListener('push', (event) => {
 // 通知点击处理
 self.addEventListener('notificationclick', (event) => {
     event.notification.close();
-    
+
     if (event.action === 'open') {
         event.waitUntil(
-            clients.openWindow('/tutorial-hub.html')
+            clients.openWindow('./tutorial-hub.html')
         );
     }
 });

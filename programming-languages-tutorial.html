@@ -395,6 +395,32 @@
             .languages-grid { grid-template-columns: 1fr; }
             .popup-header, .popup-section { padding: 20px; }
         }
+
+        .site-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: -30px 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .site-nav a {
+            background: rgba(255, 255, 255, 0.18);
+            color: #fff;
+            padding: 9px 18px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.25s;
+        }
+
+        .site-nav a:hover {
+            background: #fff;
+            color: #667eea;
+        }
     </style>
 </head>
 <body>
@@ -405,6 +431,12 @@
             <h1>🚀 流行编程语言教程</h1>
             <p>探索当今世界最受欢迎的编程语言，找到最适合你的那一个</p>
         </header>
+
+        <nav class="site-nav">
+            <a href="language-versions.html">🧭 版本与支持周期</a>
+            <a href="rosetta-compare.html">🔀 多语言实现对照</a>
+            <a href="language-popularity.html">🔥 语言热度榜</a>
+        </nav>
 
         <div class="stats-bar">
             <div class="stat-item">
@@ -1235,6 +1267,20 @@ manager.printSummary()`,
         const popupContent = document.getElementById('popupContent');
         const totalLangsEl = document.getElementById('totalLangs');
 
+        // 包管理 / 生态 / 下一步学习方向
+        const LANG_ECOSYSTEM = {
+            'Python': { manager: 'pip · uv · poetry', frameworks: ['Django', 'FastAPI', 'Flask', 'NumPy', 'Pandas', 'PyTorch'], next: '语法 → 命令行工具 → Web API → 数据分析/机器学习项目' },
+            'JavaScript': { manager: 'npm · pnpm · yarn', frameworks: ['React', 'Vue', 'Node.js', 'Express', 'Vite'], next: 'ES6+ 与 DOM → 选一个框架 → 做完整前后端项目' },
+            'Java': { manager: 'Maven · Gradle', frameworks: ['Spring Boot', 'Hibernate', 'JUnit', 'Android SDK'], next: '面向对象 → 集合与并发 → Spring Boot REST 服务' },
+            'C++': { manager: 'vcpkg · Conan · CMake', frameworks: ['STL', 'Boost', 'Qt', 'Unreal Engine'], next: 'RAII 与 STL → 算法/网络库 → 小型渲染器或引擎模块' },
+            'C#': { manager: 'NuGet · dotnet CLI', frameworks: ['ASP.NET Core', 'Entity Framework', 'Unity', 'MAUI'], next: '语法与 LINQ → 选 Web API 或 Unity 方向做项目' },
+            'Go': { manager: 'go mod', frameworks: ['Gin', 'Echo', 'gRPC', 'Kubernetes'], next: '并发模型 → HTTP 服务 → 容器化与微服务' },
+            'Rust': { manager: 'cargo', frameworks: ['Tokio', 'Axum', 'Serde', 'Bevy'], next: '所有权与借用 → CLI 工具 → Web 服务或嵌入式' },
+            'TypeScript': { manager: 'npm · pnpm', frameworks: ['React', 'Next.js', 'NestJS', 'Prisma'], next: '类型系统 → 用 TS 重写 JS 项目 → 全栈框架' },
+            'PHP': { manager: 'Composer', frameworks: ['Laravel', 'Symfony', 'WordPress'], next: '语法与 SQL → Laravel CRUD → 部署上线' },
+            'Swift': { manager: 'Swift Package Manager · CocoaPods', frameworks: ['SwiftUI', 'UIKit', 'Vapor'], next: '语法与可选类型 → SwiftUI → 上架一个 iOS 小应用' }
+        };
+
         function renderLanguages(filter = 'all') {
             const filtered = filter === 'all'
                 ? languages
@@ -1281,6 +1327,7 @@ manager.printSummary()`,
             if (!lang) return;
 
             const highlightedCode = highlightCode(lang.codeExample, lang.name);
+            const eco = LANG_ECOSYSTEM[lang.name];
 
             popupContent.innerHTML = `
                 <button class="popup-close" onclick="closePopup()">&times;</button>
@@ -1330,6 +1377,23 @@ manager.printSummary()`,
                         ${lang.useCases.map(uc => `<span class="tag">${uc}</span>`).join('')}
                     </div>
                 </div>
+
+                ${eco ? `
+                <div class="popup-section">
+                    <h3>🛠️ 包管理与生态</h3>
+                    <p><strong>包管理器：</strong>${eco.manager}</p>
+                    <div class="lang-tags" style="margin-top: 10px;">
+                        ${eco.frameworks.map(f => `<span class="tag">${f}</span>`).join('')}
+                    </div>
+                    <p style="margin-top: 12px; color: #666; font-size: 0.9rem;">
+                        <strong>下一步：</strong>${eco.next}
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <a href="language-versions.html" style="color: #667eea; font-size: 0.9rem;">
+                            查看 ${lang.name} 的版本与支持周期 →
+                        </a>
+                    </p>
+                </div>` : ''}
             `;
 
             popupOverlay.classList.add('active');
@@ -1432,7 +1496,6 @@ manager.printSummary()`,
 
         renderLanguages();
         animateNumber(totalLangsEl, languages.length);
-        updateProgressStats();
 
         // 切换语言
         function toggleLanguage() {

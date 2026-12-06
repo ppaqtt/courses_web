@@ -1,0 +1,461 @@
+{
+  "generatedAt": "2026-12-06",
+  "source": "endoflife.date",
+  "languages": [
+    {
+      "id": "python",
+      "name": "Python",
+      "slug": "python",
+      "source": "https://endoflife.date/python",
+      "cycles": [
+        {
+          "cycle": "3.15",
+          "releaseDate": "2026-10-09",
+          "latest": "3.15.2",
+          "latestReleaseDate": "2026-10-25",
+          "support": "2028-10-09",
+          "eol": "2031-10-31",
+          "lts": false
+        },
+        {
+          "cycle": "3.14",
+          "releaseDate": "2025-10-07",
+          "latest": "3.14.10",
+          "latestReleaseDate": "2026-10-25",
+          "support": "2027-10-01",
+          "eol": "2030-10-31",
+          "lts": false
+        },
+        {
+          "cycle": "3.13",
+          "releaseDate": "2024-10-07",
+          "latest": "3.13.18",
+          "latestReleaseDate": "2026-10-25",
+          "support": "2026-10-01",
+          "eol": "2029-10-31",
+          "lts": false
+        },
+        {
+          "cycle": "3.12",
+          "releaseDate": "2023-10-02",
+          "latest": "3.12.16",
+          "latestReleaseDate": "2026-10-25",
+          "support": "2025-04-02",
+          "eol": "2028-10-31",
+          "lts": false
+        },
+        {
+          "cycle": "3.11",
+          "releaseDate": "2022-10-24",
+          "latest": "3.11.18",
+          "latestReleaseDate": "2026-10-25",
+          "support": "2024-04-01",
+          "eol": "2027-10-31",
+          "lts": false
+        },
+        {
+          "cycle": "3.10",
+          "releaseDate": "2021-10-04",
+          "latest": "3.10.22",
+          "latestReleaseDate": "2026-10-01",
+          "support": "2023-04-05",
+          "eol": "2026-10-01",
+          "lts": false
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "slug": "nodejs",
+      "source": "https://endoflife.date/nodejs",
+      "cycles": [
+        {
+          "cycle": "26",
+          "releaseDate": "2026-05-05",
+          "latest": "26.14.0",
+          "latestReleaseDate": "2026-11-30",
+          "support": "2027-10-27",
+          "eol": "2029-04-30",
+          "lts": "2026-10-28"
+        },
+        {
+          "cycle": "25",
+          "releaseDate": "2025-10-15",
+          "latest": "25.9.0",
+          "latestReleaseDate": "2026-04-01",
+          "support": "2026-04-01",
+          "eol": "2026-06-01",
+          "lts": false
+        },
+        {
+          "cycle": "24",
+          "releaseDate": "2025-05-06",
+          "latest": "24.23.0",
+          "latestReleaseDate": "2026-11-30",
+          "support": "2026-10-20",
+          "eol": "2028-04-30",
+          "lts": "2025-10-28"
+        },
+        {
+          "cycle": "23",
+          "releaseDate": "2024-10-16",
+          "latest": "23.11.1",
+          "latestReleaseDate": "2025-05-14",
+          "support": "2025-04-01",
+          "eol": "2025-06-01",
+          "lts": false
+        },
+        {
+          "cycle": "22",
+          "releaseDate": "2024-04-24",
+          "latest": "22.23.5",
+          "latestReleaseDate": "2026-11-11",
+          "support": "2025-10-21",
+          "eol": "2027-04-30",
+          "lts": "2024-10-29"
+        },
+        {
+          "cycle": "21",
+          "releaseDate": "2023-10-17",
+          "latest": "21.7.3",
+          "latestReleaseDate": "2024-04-10",
+          "support": "2024-04-01",
+          "eol": "2024-06-01",
+          "lts": false
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "slug": "eclipse-temurin",
+      "source": "https://endoflife.date/eclipse-temurin",
+      "cycles": [
+        {
+          "cycle": "27",
+          "releaseDate": "2026-09-22",
+          "latest": "27.0.1.1+4",
+          "latestReleaseDate": "2026-11-18",
+          "support": null,
+          "eol": "2027-03-23",
+          "lts": false
+        },
+        {
+          "cycle": "26",
+          "releaseDate": "2026-03-23",
+          "latest": "26.0.2.1+1",
+          "latestReleaseDate": "2026-08-25",
+          "support": null,
+          "eol": "2026-09-22",
+          "lts": false
+        },
+        {
+          "cycle": "25",
+          "releaseDate": "2025-09-22",
+          "latest": "25.0.5.1+2",
+          "latestReleaseDate": "2026-11-18",
+          "support": null,
+          "eol": "2033-09-30",
+          "lts": true
+        },
+        {
+          "cycle": "24",
+          "releaseDate": "2025-03-20",
+          "latest": "24.0.2+12",
+          "latestReleaseDate": "2025-07-17",
+          "support": null,
+          "eol": "2025-09-22",
+          "lts": false
+        },
+        {
+          "cycle": "23",
+          "releaseDate": "2024-09-17",
+          "latest": "23.0.2+7",
+          "latestReleaseDate": "2025-01-23",
+          "support": null,
+          "eol": "2025-03-18",
+          "lts": false
+        },
+        {
+          "cycle": "22",
+          "releaseDate": "2024-03-20",
+          "latest": "22.0.2+9",
+          "latestReleaseDate": "2024-07-17",
+          "support": null,
+          "eol": "2024-09-17",
+          "lts": false
+        }
+      ]
+    },
+    {
+      "id": "csharp",
+      "name": "C#",
+      "slug": "dotnet",
+      "source": "https://endoflife.date/dotnet",
+      "cycles": [
+        {
+          "cycle": "11",
+          "releaseDate": "2026-11-10",
+          "latest": "11.0.0",
+          "latestReleaseDate": "2026-11-10",
+          "support": null,
+          "eol": "2028-11-14",
+          "lts": false
+        },
+        {
+          "cycle": "10",
+          "releaseDate": "2025-11-11",
+          "latest": "10.0.15",
+          "latestReleaseDate": "2026-11-10",
+          "support": null,
+          "eol": "2028-11-14",
+          "lts": true
+        },
+        {
+          "cycle": "9",
+          "releaseDate": "2024-11-12",
+          "latest": "9.0.23",
+          "latestReleaseDate": "2026-11-10",
+          "support": null,
+          "eol": "2026-11-10",
+          "lts": false
+        },
+        {
+          "cycle": "8",
+          "releaseDate": "2023-11-14",
+          "latest": "8.0.34",
+          "latestReleaseDate": "2026-11-10",
+          "support": null,
+          "eol": "2026-11-10",
+          "lts": true
+        },
+        {
+          "cycle": "7",
+          "releaseDate": "2022-11-08",
+          "latest": "7.0.20",
+          "latestReleaseDate": "2024-05-29",
+          "support": null,
+          "eol": "2024-05-14",
+          "lts": false
+        },
+        {
+          "cycle": "6",
+          "releaseDate": "2021-11-08",
+          "latest": "6.0.36",
+          "latestReleaseDate": "2024-11-12",
+          "support": null,
+          "eol": "2024-11-12",
+          "lts": true
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "slug": "go",
+      "source": "https://endoflife.date/go",
+      "cycles": [
+        {
+          "cycle": "1.27",
+          "releaseDate": "2026-08-19",
+          "latest": "1.27.4",
+          "latestReleaseDate": "2026-11-10",
+          "support": null,
+          "eol": false,
+          "lts": false
+        },
+        {
+          "cycle": "1.26",
+          "releaseDate": "2026-02-10",
+          "latest": "1.26.11",
+          "latestReleaseDate": "2026-11-10",
+          "support": null,
+          "eol": false,
+          "lts": false
+        },
+        {
+          "cycle": "1.25",
+          "releaseDate": "2025-08-12",
+          "latest": "1.25.14",
+          "latestReleaseDate": "2026-08-19",
+          "support": null,
+          "eol": "2026-08-19",
+          "lts": false
+        },
+        {
+          "cycle": "1.24",
+          "releaseDate": "2025-02-11",
+          "latest": "1.24.13",
+          "latestReleaseDate": "2026-02-04",
+          "support": null,
+          "eol": "2026-02-10",
+          "lts": false
+        },
+        {
+          "cycle": "1.23",
+          "releaseDate": "2024-08-13",
+          "latest": "1.23.12",
+          "latestReleaseDate": "2025-08-06",
+          "support": null,
+          "eol": "2025-08-12",
+          "lts": false
+        },
+        {
+          "cycle": "1.22",
+          "releaseDate": "2024-02-06",
+          "latest": "1.22.12",
+          "latestReleaseDate": "2025-02-04",
+          "support": null,
+          "eol": "2025-02-11",
+          "lts": false
+        }
+      ]
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "slug": "rust",
+      "source": "https://endoflife.date/rust",
+      "cycles": [
+        {
+          "cycle": "1.100",
+          "releaseDate": "2026-11-12",
+          "latest": "1.100.1",
+          "latestReleaseDate": "2026-11-27",
+          "support": null,
+          "eol": false,
+          "lts": false
+        },
+        {
+          "cycle": "1.99",
+          "releaseDate": "2026-10-01",
+          "latest": "1.99.1",
+          "latestReleaseDate": "2026-10-15",
+          "support": null,
+          "eol": "2026-11-12",
+          "lts": false
+        },
+        {
+          "cycle": "1.98",
+          "releaseDate": "2026-08-20",
+          "latest": "1.98.1",
+          "latestReleaseDate": "2026-09-03",
+          "support": null,
+          "eol": "2026-10-01",
+          "lts": false
+        },
+        {
+          "cycle": "1.97",
+          "releaseDate": "2026-07-09",
+          "latest": "1.97.1",
+          "latestReleaseDate": "2026-07-16",
+          "support": null,
+          "eol": "2026-08-20",
+          "lts": false
+        },
+        {
+          "cycle": "1.96",
+          "releaseDate": "2026-05-28",
+          "latest": "1.96.1",
+          "latestReleaseDate": "2026-06-30",
+          "support": null,
+          "eol": "2026-07-09",
+          "lts": false
+        },
+        {
+          "cycle": "1.95",
+          "releaseDate": "2026-04-16",
+          "latest": "1.95.0",
+          "latestReleaseDate": "2026-04-16",
+          "support": null,
+          "eol": "2026-05-28",
+          "lts": false
+        }
+      ]
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "slug": "php",
+      "source": "https://endoflife.date/php",
+      "cycles": [
+        {
+          "cycle": "8.6",
+          "releaseDate": "2026-11-19",
+          "latest": "8.6.0",
+          "latestReleaseDate": "2026-11-19",
+          "support": "2028-12-31",
+          "eol": "2030-12-31",
+          "lts": false
+        },
+        {
+          "cycle": "8.5",
+          "releaseDate": "2025-11-20",
+          "latest": "8.5.13",
+          "latestReleaseDate": "2026-11-19",
+          "support": "2027-12-31",
+          "eol": "2029-12-31",
+          "lts": false
+        },
+        {
+          "cycle": "8.4",
+          "releaseDate": "2024-11-21",
+          "latest": "8.4.28",
+          "latestReleaseDate": "2026-11-19",
+          "support": "2026-12-31",
+          "eol": "2028-12-31",
+          "lts": false
+        },
+        {
+          "cycle": "8.3",
+          "releaseDate": "2023-11-23",
+          "latest": "8.3.37",
+          "latestReleaseDate": "2026-11-19",
+          "support": "2025-12-31",
+          "eol": "2027-12-31",
+          "lts": false
+        },
+        {
+          "cycle": "8.2",
+          "releaseDate": "2022-12-08",
+          "latest": "8.2.36",
+          "latestReleaseDate": "2026-11-19",
+          "support": "2024-12-31",
+          "eol": "2026-12-31",
+          "lts": false
+        },
+        {
+          "cycle": "8.1",
+          "releaseDate": "2021-11-25",
+          "latest": "8.1.34",
+          "latestReleaseDate": "2025-12-18",
+          "support": "2023-11-25",
+          "eol": "2025-12-31",
+          "lts": false
+        }
+      ]
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "slug": null,
+      "note": "C++ 由 ISO 标准化，无固定 EOL 周期；当前标准为 C++23（C++26 制定中）。",
+      "cycles": []
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "slug": null,
+      "note": "TypeScript 随 npm 连续发布，版本跟随编译器与 Node/浏览器生态，无企业级 EOL 日历。",
+      "cycles": []
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "slug": null,
+      "note": "Swift 随 Xcode 与 Swift 工具链发布，支持周期跟随 Apple 平台系统版本。",
+      "cycles": []
+    }
+  ]
+}

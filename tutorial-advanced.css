@@ -176,6 +176,16 @@
 .wrong-user { color: #ef4444; font-size: 0.9rem; }
 .wrong-correct { color: #22c55e; font-size: 0.9rem; }
 .wrong-time { font-size: 0.8rem; color: var(--text-muted); }
+.wrong-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+.wrong-filter { padding: 7px 14px; border: 1px solid var(--border-color); background: var(--bg-secondary); color: var(--text-secondary); border-radius: 999px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+.wrong-filter:hover { border-color: var(--accent-color); color: var(--accent-color); }
+.wrong-filter.active { background: var(--accent-color); border-color: var(--accent-color); color: #fff; }
+.wrong-group { margin-bottom: 18px; }
+.wrong-group .wrong-card { margin-bottom: 10px; }
+.wrong-group-title { margin: 0 0 8px; font-size: 0.95rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+.wrong-group-title span { font-size: 0.75rem; font-weight: 400; color: var(--text-muted); background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 1px 8px; border-radius: 999px; }
+.wrong-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.wrong-retry { padding: 5px 14px; font-size: 0.8rem; }
 
 /* ==================== Git集成 ==================== */
 .git-actions { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }

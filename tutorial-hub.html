@@ -286,6 +286,21 @@
                 <div class="title" data-i18n="reminder">提醒</div>
                 <div class="desc" data-i18n="reminder_desc">设置学习提醒</div>
             </a>
+            <a href="language-versions.html" class="action-card">
+                <div class="icon">🧭</div>
+                <div class="title">版本与支持</div>
+                <div class="desc">最新版本、支持周期与 EOL</div>
+            </a>
+            <a href="rosetta-compare.html" class="action-card">
+                <div class="icon">🔀</div>
+                <div class="title">多语言对照</div>
+                <div class="desc">同一任务，10 种语言怎么写</div>
+            </a>
+            <a href="language-popularity.html" class="action-card">
+                <div class="icon">🔥</div>
+                <div class="title">语言热度</div>
+                <div class="desc">TIOBE / PYPL 榜单对比</div>
+            </a>
         </div>
         
         <!-- 标签页导航 -->
@@ -615,12 +630,22 @@
         });
         
         // 显示标签页
-        function showTab(tabId) {
+        function showTab(tabId, trigger) {
             document.querySelectorAll('.hub-tab').forEach(tab => tab.classList.remove('active'));
             document.querySelectorAll('.hub-content').forEach(content => content.classList.remove('active'));
-            
-            event.target.classList.add('active');
-            document.getElementById(tabId).classList.add('active');
+
+            const tab = trigger
+                || (typeof event !== 'undefined' && event.target)
+                || document.querySelector(`.hub-tab[onclick*="'${tabId}'"]`);
+            if (tab && tab.classList) tab.classList.add('active');
+
+            const panel = document.getElementById(tabId);
+            if (panel) panel.classList.add('active');
+
+            // 错题本依赖 localStorage，进入标签时重新渲染，避免展示旧快照
+            if (tabId === 'wrongBook' && typeof WrongAnswerBook !== 'undefined') {
+                WrongAnswerBook.render('wrongBookContainer');
+            }
         }
         
         // 更新概览统计

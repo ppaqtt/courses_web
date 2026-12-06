@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语言版本与支持周期 - 编程语言教程</title>
+    <meta name="description" content="查看主流编程语言的最新版本、支持截止时间与 EOL 日期">
+    <meta name="theme-color" content="#667eea">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="tutorial-style.css">
+    <style>
+        .version-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .version-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .version-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .version-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        .version-name .emoji { font-size: 1.6rem; }
+        .status {
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .status.ok { background: rgba(16, 185, 129, 0.12); color: #047857; }
+        .status.warn { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+        .status.dead { background: rgba(239, 68, 68, 0.12); color: #b91c1c; }
+        .status.info { background: rgba(102, 126, 234, 0.14); color: #4f46e5; }
+        .latest-version {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .latest-version strong {
+            font-size: 1.6rem;
+            color: var(--accent-color);
+            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+        }
+        .latest-version span { color: var(--text-muted); font-size: 0.85rem; }
+        .meta-rows {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 14px;
+            font-size: 0.88rem;
+        }
+        .meta-rows dt { color: var(--text-muted); }
+        .meta-rows dd { margin: 0; font-weight: 600; text-align: right; }
+        .lifecycle {
+            height: 8px;
+            border-radius: 999px;
+            background: var(--border-color);
+            overflow: hidden;
+        }
+        .lifecycle > i {
+            display: block;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #10b981, #667eea);
+        }
+        .lifecycle.dead > i { background: linear-gradient(90deg, #f87171, #ef4444); }
+        .lifecycle-note { font-size: 0.78rem; color: var(--text-muted); }
+        .note-box {
+            background: var(--bg-primary);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+        details { font-size: 0.88rem; }
+        summary {
+            cursor: pointer;
+            color: var(--accent-color);
+            font-weight: 600;
+            padding: 4px 0;
+        }
+        .cycle-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.82rem;
+        }
+        .cycle-table th,
+        .cycle-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+        .cycle-table th { color: var(--text-muted); font-weight: 600; }
+        .source-line { margin-top: auto; font-size: 0.78rem; }
+        .footer-note {
+            margin-top: 26px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #1f2937;
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.25s;
+            pointer-events: none;
+            z-index: 3000;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: #fff;
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>🧭 语言版本与支持周期</h1>
+            <p>入门者最关心的问题：这门语言还在维护吗？最新版是多少？什么时候停止支持？</p>
+        </header>
+
+        <div class="toolbar">
+            <a class="btn-secondary" href="programming-languages-tutorial.html">← 返回语言列表</a>
+            <button class="btn-secondary filter-btn active" data-status="all">全部</button>
+            <button class="btn-secondary filter-btn" data-status="ok">支持中</button>
+            <button class="btn-secondary filter-btn" data-status="warn">维护期</button>
+            <button class="btn-secondary filter-btn" data-status="dead">已 EOL</button>
+            <button class="btn-primary" id="refreshBtn">↻ 刷新最新数据</button>
+            <span id="statusText" style="color: var(--text-muted); font-size: 0.85rem;"></span>
+        </div>
+
+        <div class="version-grid" id="versionGrid">
+            <div class="card no-data">正在加载版本数据…</div>
+        </div>
+
+        <div class="footer-note">
+            数据来源：<a href="https://endoflife.date" target="_blank" rel="noopener">endoflife.date</a>。
+            页面优先读取构建时缓存 <code>data/language-versions.json</code>，点击「刷新最新数据」会实时请求官方 API。
+            支持/EOL 日期以各项目官方公告为准。
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const LANG_META = {
+            python: { emoji: '🐍' },
+            javascript: { emoji: '⚡' },
+            java: { emoji: '☕' },
+            cpp: { emoji: '🔧' },
+            csharp: { emoji: '💠' },
+            go: { emoji: '🐹' },
+            rust: { emoji: '🦀' },
+            typescript: { emoji: '🟦' },
+            php: { emoji: '🐘' },
+            swift: { emoji: '🕊️' }
+        };
+
+        let state = { languages: [], generatedAt: '', filter: 'all' };
+
+        const grid = document.getElementById('versionGrid');
+        const statusText = document.getElementById('statusText');
+        const toast = document.getElementById('toast');
+
+        function today() {
+            const d = new Date();
+            return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        }
+
+        function parseDate(value) {
+            if (!value || value === false) return null;
+            const d = new Date(value + 'T00:00:00');
+            return isNaN(d) ? null : d;
+        }
+
+        function fmtDate(value) {
+            if (value === false) return '无固定日期';
+            if (!value) return '—';
+            return String(value);
+        }
+
+        function daysBetween(a, b) {
+            return Math.round((b - a) / 86400000);
+        }
+
+        function getStatus(lang) {
+            if (!lang.cycles || !lang.cycles.length) {
+                return { key: 'info', label: '参考说明' };
+            }
+            const c = lang.cycles[0];
+            const now = today();
+            const eol = parseDate(c.eol);
+            const support = parseDate(c.support);
+
+            if (eol && eol < now) return { key: 'dead', label: '已 EOL' };
+            if (support && support < now) return { key: 'warn', label: '仅安全维护' };
+            return { key: 'ok', label: '支持中' };
+        }
+
+        function lifecycleBar(lang) {
+            const c = lang.cycles[0];
+            if (!c) return '';
+            const start = parseDate(c.releaseDate);
+            const end = parseDate(c.eol);
+            if (!start || !end) return '';
+            const total = daysBetween(start, end);
+            const elapsed = Math.max(0, daysBetween(start, today()));
+            const pct = Math.min(100, Math.max(0, Math.round((elapsed / total) * 100)));
+            const dead = getStatus(lang).key === 'dead' ? ' dead' : '';
+            return `
+                <div class="lifecycle${dead}"><i style="width:${pct}%"></i></div>
+                <div class="lifecycle-note">生命周期已过 ${pct}%${pct >= 100 ? '（已结束）' : ''}</div>
+            `;
+        }
+
+        function cycleTable(lang) {
+            if (!lang.cycles || !lang.cycles.length) return '';
+            const rows = lang.cycles.map((c) => `
+                <tr>
+                    <td>${c.cycle}</td>
+                    <td>${fmtDate(c.latest)}</td>
+                    <td>${fmtDate(c.releaseDate)}</td>
+                    <td>${fmtDate(c.support)}</td>
+                    <td>${fmtDate(c.eol)}</td>
+                </tr>
+            `).join('');
+            return `
+                <details>
+                    <summary>查看最近 ${lang.cycles.length} 个版本线</summary>
+                    <table class="cycle-table">
+                        <thead><tr><th>版本线</th><th>最新版</th><th>发布</th><th>支持截止</th><th>EOL</th></tr></thead>
+                        <tbody>${rows}</tbody>
+                    </table>
+                </details>
+            `;
+        }
+
+        function render() {
+            const list = state.languages.filter((lang) => {
+                if (state.filter === 'all') return true;
+                return getStatus(lang).key === state.filter;
+            });
+
+            statusText.textContent = `缓存时间 ${state.generatedAt || '未知'} · 共 ${state.languages.length} 门语言`;
+
+            if (!list.length) {
+                grid.innerHTML = '<div class="card no-data">当前筛选条件下没有语言。</div>';
+                return;
+            }
+
+            grid.innerHTML = list.map((lang) => {
+                const meta = LANG_META[lang.id] || { emoji: '📘' };
+                const status = getStatus(lang);
+                const c = lang.cycles[0];
+
+                if (!c) {
+                    return `
+                        <article class="version-card" data-status="${status.key}">
+                            <div class="version-head">
+                                <div class="version-name"><span class="emoji">${meta.emoji}</span>${lang.name}</div>
+                                <span class="status ${status.key}">${status.label}</span>
+                            </div>
+                            <div class="note-box">${lang.note || '暂无官方 EOL 数据。'}</div>
+                            ${lang.source ? `<div class="source-line"><a href="${lang.source}" target="_blank" rel="noopener">查看官方发布说明 →</a></div>` : ''}
+                        </article>
+                    `;
+                }
+
+                return `
+                    <article class="version-card" data-status="${status.key}">
+                        <div class="version-head">
+                            <div class="version-name"><span class="emoji">${meta.emoji}</span>${lang.name}</div>
+                            <span class="status ${status.key}">${status.label}</span>
+                        </div>
+                        <div class="latest-version">
+                            <strong>${c.latest || c.cycle}</strong>
+                            <span>最新版本${c.latestReleaseDate ? ' · ' + c.latestReleaseDate : ''}</span>
+                        </div>
+                        <dl class="meta-rows">
+                            <dt>当前版本线</dt><dd>${c.cycle}${c.lts ? ' (LTS)' : ''}</dd>
+                            <dt>支持截止</dt><dd>${fmtDate(c.support)}</dd>
+                            <dt>停止维护 (EOL)</dt><dd>${fmtDate(c.eol)}</dd>
+                            <dt>最近发布</dt><dd>${fmtDate(c.releaseDate)}</dd>
+                        </dl>
+                        ${lifecycleBar(lang)}
+                        ${cycleTable(lang)}
+                        <div class="source-line"><a href="${lang.source}" target="_blank" rel="noopener">endoflife.date/${lang.slug} →</a></div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        async function loadCache() {
+            try {
+                const res = await fetch('data/language-versions.json', { cache: 'no-cache' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                state.languages = data.languages || [];
+                state.generatedAt = data.generatedAt || '';
+                render();
+            } catch (err) {
+                grid.innerHTML = `<div class="card no-data">版本数据加载失败：${err.message}<br>仍可点击「刷新最新数据」联网获取。</div>`;
+            }
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => toast.classList.remove('show'), 2400);
+        }
+
+        async function refreshLive() {
+            const btn = document.getElementById('refreshBtn');
+            btn.disabled = true;
+            btn.textContent = '刷新中…';
+
+            const targets = state.languages.filter((l) => l.slug);
+            let ok = 0;
+
+            await Promise.all(targets.map(async (lang) => {
+                try {
+                    const res = await fetch(`https://endoflife.date/api/${lang.slug}.json`);
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    lang.cycles = data.slice(0, 6).map((c) => ({
+                        cycle: c.cycle,
+                        releaseDate: c.releaseDate,
+                        latest: c.latest,
+                        latestReleaseDate: c.latestReleaseDate,
+                        support: c.support,
+                        eol: c.eol,
+                        lts: c.lts
+                    }));
+                    ok += 1;
+                } catch (err) {
+                    // 保留缓存数据
+                }
+            }));
+
+            state.generatedAt = new Date().toISOString().slice(0, 10);
+            render();
+            btn.disabled = false;
+            btn.textContent = '↻ 刷新最新数据';
+            showToast(ok ? `已更新 ${ok} 门语言的最新数据` : '网络不可用，继续使用缓存数据');
+        }
+
+        document.querySelectorAll('.filter-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.filter = btn.dataset.status;
+                render();
+            });
+        });
+
+        document.getElementById('refreshBtn').addEventListener('click', refreshLive);
+
+        loadCache();
+    </script>
+</body>
+</html>

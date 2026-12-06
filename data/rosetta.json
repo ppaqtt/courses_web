@@ -1,0 +1,138 @@
+{
+  "generatedAt": "2026-12-06",
+  "source": "Rosetta Code",
+  "license": "GFDL 1.2 / CC BY-SA 4.0",
+  "tasks": [
+    {
+      "id": "fizzbuzz",
+      "title": "FizzBuzz",
+      "page": "FizzBuzz",
+      "url": "https://rosettacode.org/wiki/FizzBuzz",
+      "description": "1 到 100：3 的倍数打印 Fizz，5 的倍数打印 Buzz，15 的倍数打印 FizzBuzz。",
+      "snippets": {
+        "python": {
+          "name": "Python",
+          "code": "for i in range(1, 101):\n    if i % 15 == 0:\n        print(\"FizzBuzz\")\n    elif i % 3 == 0:\n        print(\"Fizz\")\n    elif i % 5 == 0:\n        print(\"Buzz\")\n    else:\n        print(i)"
+        },
+        "javascript": {
+          "name": "JavaScript",
+          "code": "var fizzBuzz = function () {\n  var i, output;\n  for (i = 1; i < 101; i += 1) {\n    output = '';\n    if (!(i % 3)) { output += 'Fizz'; }\n    if (!(i % 5)) { output += 'Buzz'; }\n    console.log(output || i);//empty string is false, so we short-circuit\n  }\n};"
+        },
+        "java": {
+          "name": "Java",
+          "code": "public class FizzBuzz {\n    public static void main(String[] args) {\n        for (int number = 1; number <= 100; number++) {\n            if (number % 15 == 0) {\n                System.out.println(\"FizzBuzz\");\n            } else if (number % 3 == 0) {\n                System.out.println(\"Fizz\");\n            } else if (number % 5 == 0) {\n                System.out.println(\"Buzz\");\n            } else {\n                System.out.println(number);\n            }\n        }\n    }\n}"
+        },
+        "cpp": {
+          "name": "C++",
+          "code": "#include <iostream>\n#include <chrono>\n\nint main()\n{\n\n\tint fizz = 0, buzz = 0, fizzbuzz = 0;\n\n\tbool isFizz = false;\n\n\tauto startTime = std::chrono::high_resolution_clock::now();\n\n\tfor (unsigned int i = 1; i <= 4000000000; i++) {\n\t\tisFizz = false;\n\n\t\tif (i % 3 == 0) {\n\t\t\tisFizz = true;\n\t\t\tfizz++;\n\t\t}\n\n\t\tif (i % 5 == 0) {\n\t\t\tif (isFizz) {\n\t\t\t\tfizz--;\n\t\t\t\tfizzbuzz++;\n\t\t\t}\n\t\t\telse {\n\t\t\t\tbuzz++;\n\t\t\t}\n\t\t}\n\n\t}\n\n\tauto endTime = std::chrono::high_resolution_clock::now();\n\tauto totalTime = endTime - startTime;\n\n\tprintf(\"\\t fizz : %d, buzz: %d, fizzbuzz: %d, duration %lld milliseconds\\n\", fizz, buzz, fizzbuzz, (totalTime / std::chrono::milliseconds(1)));\n\n\treturn 0;\n}"
+        },
+        "csharp": {
+          "name": "C#",
+          "code": "class Program\n{\n    public void FizzBuzzGo()\n    {\n        Boolean Fizz = false;\n        Boolean Buzz = false;\n        for (int count = 1; count <= 100; count ++)\n        {\n            Fizz = count % 3 == 0;\n            Buzz = count % 5 == 0;\n            if (Fizz && Buzz)\n            {\n                Console.WriteLine(\"Fizz Buzz\");\n                listBox1.Items.Add(\"Fizz Buzz\");\n            }\n            else if (Fizz)\n            {\n                Console.WriteLine(\"Fizz\");\n                listBox1.Items.Add(\"Fizz\");\n            }\n            else if (Buzz)\n            {\n                Console.WriteLine(\"Buzz\");\n                listBox1.Items.Add(\"Buzz\");\n            }\n            else\n            {\n                Console.WriteLine(count);\n                listBox1.Items.Add(count);\n            }\n        }\n    }\n}"
+        },
+        "go": {
+          "name": "Go",
+          "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    for i := 1; i <= 100; i++ {\n        switch {\n        case i%15==0:\n            fmt.Println(\"FizzBuzz\")\n        case i%3==0:\n            fmt.Println(\"Fizz\")\n        case i%5==0:\n            fmt.Println(\"Buzz\")\n        default: \n            fmt.Println(i)\n        }\n    }\n}"
+        },
+        "rust": {
+          "name": "Rust",
+          "code": "fn main() {\n    for i in 1..=100 {\n        match (i % 3, i % 5) {\n            (0, 0) => println!(\"fizzbuzz\"),\n            (0, _) => println!(\"fizz\"),\n            (_, 0) => println!(\"buzz\"),\n            (_, _) => println!(\"{}\", i),\n        }\n    }\n}"
+        },
+        "php": {
+          "name": "PHP",
+          "code": "<?php\nfor ($i = 1; $i <= 100; $i++)\n{\n    if (!($i % 15))\n        echo \"FizzBuzz\\n\";\n    else if (!($i % 3))\n        echo \"Fizz\\n\";\n    else if (!($i % 5))\n        echo \"Buzz\\n\";\n    else\n        echo \"$i\\n\";\n}\n?>"
+        },
+        "swift": {
+          "name": "Swift",
+          "code": "for i in 1...100 {\n    switch (i % 3, i % 5) {\n    case (0, 0):\n        print(\"FizzBuzz\")\n    case (0, _):\n        print(\"Fizz\")\n    case (_, 0):\n        print(\"Buzz\")\n    default:\n        print(i)\n    }\n}"
+        }
+      }
+    },
+    {
+      "id": "fileio",
+      "title": "文件读写",
+      "page": "File_input/output",
+      "url": "https://rosettacode.org/wiki/File_input/output",
+      "description": "读取一个文件的内容并写入到另一个文件，是各语言最基础的 I/O 练习。",
+      "snippets": {
+        "python": {
+          "name": "Python",
+          "code": "import shutil\nshutil.copyfile('input.txt', 'output.txt')"
+        },
+        "javascript": {
+          "name": "JavaScript",
+          "code": "var fs = require('fs');\nrequire('util').pump(fs.createReadStream('input.txt', {flags:'r'}), fs.createWriteStream('output.txt', {flags:'w+'}));"
+        },
+        "java": {
+          "name": "Java",
+          "code": "import java.io.*;\n\npublic class FileIODemo {\n  public static void main(String[] args) {\n    try {\n      FileInputStream in = new FileInputStream(\"input.txt\");\n      FileOutputStream out = new FileOutputStream(\"ouput.txt\");\n      int c;\n      while ((c = in.read()) != -1) {\n        out.write(c);\n      }\n    } catch (FileNotFoundException e) {\n      e.printStackTrace();\n    } catch (IOException e){\n      e.printStackTrace();\n    }\n  }\n}"
+        },
+        "cpp": {
+          "name": "C++",
+          "code": "#include <iostream>\n#include <fstream>\n#include <string>\n\nusing namespace std;\n\nint main() {\n    string line;\n    ifstream input ( \"input.txt\" );\n    ofstream output (\"output.txt\");\n    \n    if (output.is_open()) {\n        if (input.is_open()){\n            while (getline (input,line)) {\n                output << line << endl;\n            }\n            input.close(); // Not necessary - will be closed when variable goes out of scope.\n        }\n        else {\n            cout << \"input.txt cannot be opened!\\n\";\n        }\n        output.close(); // Not necessary - will be closed when variable goes out of scope.\n    }\n    else {\n        cout << \"output.txt cannot be written to!\\n\";\n    }\n    return 0;\n}"
+        },
+        "csharp": {
+          "name": "C#",
+          "code": "using System.IO;\n\nusing (var reader = new StreamReader(\"input.txt\"))\nusing (var writer = new StreamWriter(\"output.txt\"))\n{\n    var text = reader.ReadToEnd();\n    writer.Write(text);\n}"
+        },
+        "go": {
+          "name": "Go",
+          "code": "package main\n\nimport (\n    \"fmt\"\n    \"io/ioutil\"\n)\n\nfunc main() {\n    b, err := ioutil.ReadFile(\"input.txt\")\n    if err != nil {\n        fmt.Println(err)\n        return\n    }\n    if err = ioutil.WriteFile(\"output.txt\", b, 0666); err != nil {\n        fmt.Println(err)\n    }\n}"
+        },
+        "rust": {
+          "name": "Rust",
+          "code": "fn main() {\n    let contents = std::fs::read(\"input.txt\").expect(\"error reading input.txt\");\n    std::fs::write(\"output.txt\", contents).expect(\"error writing output.txt\");\n}"
+        },
+        "php": {
+          "name": "PHP",
+          "code": "<?php\n\nif (!$in = fopen('input.txt', 'r')) {\n    die('Could not open input file.');\n}\n\nif (!$out = fopen('output.txt', 'w')) {\n    die('Could not open output file.');\n}\n\nwhile (!feof($in)) {\n    $data = fread($in, 512);\n    fwrite($out, $data);\n}\n\nfclose($out);\nfclose($in);\n?>"
+        }
+      }
+    },
+    {
+      "id": "http",
+      "title": "HTTP 请求",
+      "page": "HTTP",
+      "url": "https://rosettacode.org/wiki/HTTP",
+      "description": "发起一次 HTTP GET 请求并读取响应内容。",
+      "snippets": {
+        "python": {
+          "name": "Python",
+          "code": "import urllib.request\nprint(urllib.request.urlopen(\"http://rosettacode.org\").read())"
+        },
+        "javascript": {
+          "name": "JavaScript",
+          "code": "const response = await fetch('http://rosettacode.org');\nconst text = await response.text();\nconsole.log(text);"
+        },
+        "java": {
+          "name": "Java",
+          "code": "import java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\nimport java.net.URI;\nimport java.net.URISyntaxException;\nimport java.net.URL;"
+        },
+        "cpp": {
+          "name": "C++",
+          "code": "#include <winsock2.h>\n#include <ws2tcpip.h>\n#include <iostream>\n\nint main() {\n\tWSADATA wsaData;\n\tWSAStartup( MAKEWORD( 2, 2 ), &wsaData );\n\n\taddrinfo *result = NULL;\n\taddrinfo hints;\n\n\tZeroMemory( &hints, sizeof( hints ) );\n\thints.ai_family = AF_UNSPEC;\n\thints.ai_socktype = SOCK_STREAM;\n\thints.ai_protocol = IPPROTO_TCP;\n\n\tgetaddrinfo( \"74.125.45.100\", \"80\", &hints, &result ); // http://www.google.com\n\n\tSOCKET s = socket( result->ai_family, result->ai_socktype, result->ai_protocol );\n\n\tconnect( s, result->ai_addr, (int)result->ai_addrlen );\n\n\tfreeaddrinfo( result );\n\n\tsend( s, \"GET / HTTP/1.0\\n\\n\", 16, 0 );\n\n\tchar buffer[512];\n\tint bytes;\n\n\tdo {\n\t\tbytes = recv( s, buffer, 512, 0 );\n\n\t\tif ( bytes > 0 )\n\t\t\tstd::cout.write(buffer, bytes);\n\t} while ( bytes > 0 );\n\n\treturn 0;\n}"
+        },
+        "csharp": {
+          "name": "C#",
+          "code": "using System;\nusing System.Text;\nusing System.Net;\n\nclass Program\n{\n    static void Main(string[] args)\n    {\n        WebClient wc = new WebClient();\n        string content = wc.DownloadString(\"http://www.google.com\");\n        Console.WriteLine(content);\n    }\n}"
+        },
+        "go": {
+          "name": "Go",
+          "code": "package main\n\nimport (\n    \"io\"\n    \"log\"\n    \"net/http\"\n    \"os\"\n)\n\nfunc main() {\n    r, err := http.Get(\"http://rosettacode.org/robots.txt\")\n    if err != nil {\n        log.Fatalln(err)\n    }\n    io.Copy(os.Stdout, r.Body)\n}"
+        },
+        "rust": {
+          "name": "Rust",
+          "code": "//cargo-deps: hyper=\"0.6\"\n// The above line can be used with cargo-script which makes cargo's dependency handling more convenient for small programs\nextern crate hyper;\n\nuse std::io::Read;\nuse hyper::client::Client;\n\nfn main() {\n    let client = Client::new();\n    let mut resp = client.get(\"http://rosettacode.org\").send().unwrap();\n    let mut body = String::new();\n    resp.read_to_string(&mut body).unwrap();\n    println!(\"{}\", body);\n}"
+        },
+        "php": {
+          "name": "PHP",
+          "code": "readfile(\"http://www.rosettacode.org\");"
+        },
+        "swift": {
+          "name": "Swift",
+          "code": "import Foundation\n\nlet request = NSURLRequest(URL: NSURL(string: \"http://rosettacode.org/\")!)\n\n// Using trailing closure\nNSURLConnection.sendAsynchronousRequest(request, queue: NSOperationQueue()) {res, data, err in\n    \n    // data is binary\n    if (data != nil) {\n        let string = NSString(data: data!, encoding: NSUTF8StringEncoding)\n        println(string)\n    }\n}\n\nCFRunLoopRun() // dispatch"
+        }
+      }
+    }
+  ]
+}

@@ -565,10 +565,13 @@ const InteractiveQuiz = {
         else if (quiz.type === 'fillblank') correct = String(userAnswer).trim().toLowerCase() === String(quiz.answer).trim().toLowerCase();
         
         this.userAnswers[quizId] = { answer: userAnswer, correct, timestamp: Date.now() };
-        
+
+        // 同一道题只保留一条错题记录；答对后自动从错题本移除
+        this.wrongAnswers = this.wrongAnswers.filter((w) => w.quizId !== quizId);
         if (!correct) {
             this.wrongAnswers.push({
                 quizId,
+                language: quiz.language,
                 question: quiz.question,
                 userAnswer,
                 correctAnswer: quiz.type === 'fillblank' ? quiz.answer : quiz.correct,
@@ -967,44 +970,138 @@ const EfficiencyAnalyzer = {
 
 // ==================== 错题本 ====================
 const WrongAnswerBook = {
+    languageNames: {
+        python: 'Python', javascript: 'JavaScript', java: 'Java', cpp: 'C++',
+        csharp: 'C#', go: 'Go', rust: 'Rust', typescript: 'TypeScript',
+        php: 'PHP', swift: 'Swift'
+    },
+    filter: 'all',
+
     init() {
         InteractiveQuiz.init();
     },
-    
+
     getWrongAnswers() {
-        const stored = localStorage.getItem('wrong_answers');
-        return stored ? JSON.parse(stored) : [];
+        let stored = [];
+        try {
+            stored = JSON.parse(localStorage.getItem('wrong_answers') || '[]');
+        } catch (e) {
+            stored = [];
+        }
+        if (!Array.isArray(stored)) return [];
+
+        // 兼容旧数据：缺少 language 时通过 quizId 回查
+        return stored.map((w) => {
+            if (w.language) return w;
+            const quiz = InteractiveQuiz.quizzes.find((q) => q.id === w.quizId);
+            return { ...w, language: quiz ? quiz.language : 'other' };
+        });
     },
-    
+
+    save(list) {
+        localStorage.setItem('wrong_answers', JSON.stringify(list));
+    },
+
     clearAll() {
         localStorage.removeItem('wrong_answers');
     },
-    
+
+    // 重练：移出错题本并清除答题记录，跳转到测验重新作答
+    retry(quizId) {
+        this.save(this.getWrongAnswers().filter((w) => w.quizId !== quizId));
+
+        let answers = {};
+        try {
+            answers = JSON.parse(localStorage.getItem('interactive_quiz_answers') || '{}');
+        } catch (e) {
+            answers = {};
+        }
+        delete answers[quizId];
+        localStorage.setItem('interactive_quiz_answers', JSON.stringify(answers));
+
+        InteractiveQuiz.init();
+        this.render('wrongBookContainer');
+
+        if (typeof showTab === 'function') {
+            showTab('interactiveQuiz');
+            InteractiveQuiz.render('interactiveQuizContainer', 'all');
+        }
+    },
+
+    langName(lang) {
+        return this.languageNames[lang] || '其他';
+    },
+
+    answerText(w, key) {
+        const value = w[key];
+        if (w.type === 'fillblank') return value;
+        if (w.type === 'truefalse') return value === true ? '正确' : '错误';
+        if (w.options && typeof value === 'number') return w.options[value];
+        return value;
+    },
+
     render(containerId) {
         const container = document.getElementById(containerId);
         if (!container) return;
-        
+
         const wrongs = this.getWrongAnswers();
-        
-        container.innerHTML = `
-            <h3>📕 错题本</h3>
-            <div class="wrong-header">
-                <span>共 ${wrongs.length} 道错题</span>
-                ${wrongs.length > 0 ? `<button class="btn-danger" onclick="WrongAnswerBook.clearAll(); WrongAnswerBook.render('${containerId}')">清空</button>` : ''}
+        const langs = [...new Set(wrongs.map((w) => w.language))];
+
+        if (this.filter !== 'all' && !langs.includes(this.filter)) {
+            this.filter = 'all';
+        }
+        const visible = this.filter === 'all'
+            ? wrongs
+            : wrongs.filter((w) => w.language === this.filter);
+
+        const filters = langs.length > 1 ? `
+            <div class="wrong-filters">
+                <button class="wrong-filter ${this.filter === 'all' ? 'active' : ''}"
+                    onclick="WrongAnswerBook.filter='all'; WrongAnswerBook.render('${containerId}')">
+                    全部 ${wrongs.length}
+                </button>
+                ${langs.map((lang) => `
+                    <button class="wrong-filter ${this.filter === lang ? 'active' : ''}"
+                        onclick="WrongAnswerBook.filter='${lang}'; WrongAnswerBook.render('${containerId}')">
+                        ${this.langName(lang)} ${wrongs.filter((w) => w.language === lang).length}
+                    </button>
+                `).join('')}
             </div>
-            <div class="wrong-list">
-                ${wrongs.length > 0 ? wrongs.map((w, i) => `
+        ` : '';
+
+        const groups = {};
+        visible.forEach((w) => {
+            (groups[w.language] = groups[w.language] || []).push(w);
+        });
+
+        const body = visible.length ? Object.entries(groups).map(([lang, items]) => `
+            <section class="wrong-group">
+                <h4 class="wrong-group-title">${this.langName(lang)} <span>${items.length} 题</span></h4>
+                ${items.map((w, i) => `
                     <div class="wrong-card">
                         <div class="wrong-number">#${i + 1}</div>
                         <p class="wrong-question">${w.question}</p>
                         <div class="wrong-answers">
-                            <span class="wrong-user">你的答案: ${w.type === 'fillblank' ? w.userAnswer : (w.options ? w.options[w.userAnswer] : w.userAnswer)}</span>
-                            <span class="wrong-correct">正确答案: ${w.type === 'fillblank' ? w.correctAnswer : (w.options ? w.options[w.correctAnswer] : w.correctAnswer)}</span>
+                            <span class="wrong-user">你的答案: ${this.answerText(w, 'userAnswer')}</span>
+                            <span class="wrong-correct">正确答案: ${this.answerText(w, 'correctAnswer')}</span>
                         </div>
-                        <span class="wrong-time">${new Date(w.timestamp).toLocaleString()}</span>
+                        <div class="wrong-footer">
+                            <span class="wrong-time">${new Date(w.timestamp).toLocaleString()}</span>
+                            <button class="btn-secondary wrong-retry" onclick="WrongAnswerBook.retry(${w.quizId})">重练</button>
+                        </div>
                     </div>
-                `).join('') : '<p class="no-data">暂无错题，继续保持！🎉</p>'}
+                `).join('')}
+            </section>
+        `).join('') : '<p class="no-data">暂无错题，继续保持！🎉</p>';
+
+        container.innerHTML = `
+            <h3>📕 错题本</h3>
+            <div class="wrong-header">
+                <span>共 ${wrongs.length} 道错题${langs.length ? ` · 覆盖 ${langs.length} 门语言` : ''}</span>
+                ${wrongs.length > 0 ? `<button class="btn-danger" onclick="WrongAnswerBook.clearAll(); WrongAnswerBook.render('${containerId}')">清空</button>` : ''}
             </div>
+            ${filters}
+            <div class="wrong-list">${body}</div>
         `;
     }
 };

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>语言热度对比 - 编程语言教程</title>
+    <meta name="description" content="TIOBE 与 PYPL 编程语言热度榜对比，帮助决定先学哪门语言">
+    <meta name="theme-color" content="#667eea">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="tutorial-style.css">
+    <style>
+        .rank-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+        .rank-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+        .rank-head {
+            padding: 18px 20px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .rank-head h2 { margin: 0 0 4px; font-size: 1.15rem; }
+        .rank-head p { margin: 0; font-size: 0.82rem; color: var(--text-muted); }
+        .rank-list { list-style: none; margin: 0; padding: 8px 0; }
+        .rank-item {
+            display: grid;
+            grid-template-columns: 34px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            padding: 9px 20px;
+            position: relative;
+        }
+        .rank-item:hover { background: rgba(102, 126, 234, 0.06); }
+        .rank-no {
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        .rank-item.top3 .rank-no { color: var(--accent-color); }
+        .rank-name { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .rank-name .star {
+            font-size: 0.68rem;
+            background: rgba(102, 126, 234, 0.14);
+            color: #4f46e5;
+            border-radius: 999px;
+            padding: 1px 7px;
+            font-weight: 700;
+        }
+        .rank-value { font-variant-numeric: tabular-nums; font-size: 0.88rem; text-align: right; white-space: nowrap; }
+        .rank-value .change { display: block; font-size: 0.75rem; }
+        .up { color: #047857; }
+        .down { color: #b91c1c; }
+        .flat { color: var(--text-muted); }
+        .bar-track {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background: transparent;
+        }
+        .bar-track i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.45), var(--accent-color));
+        }
+        .combined {
+            margin-top: 26px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 22px;
+            overflow-x: auto;
+        }
+        .combined h2 { margin: 0 0 6px; font-size: 1.15rem; }
+        .combined p { margin: 0 0 16px; color: var(--text-muted); font-size: 0.85rem; }
+        .combined table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .combined th, .combined td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+        .combined th { color: var(--text-muted); font-weight: 600; font-size: 0.82rem; }
+        .rank-pill {
+            display: inline-block;
+            min-width: 34px;
+            text-align: center;
+            padding: 2px 8px;
+            border-radius: 8px;
+            background: var(--bg-primary);
+            font-weight: 700;
+            font-size: 0.82rem;
+        }
+        .rank-pill.na { color: var(--text-muted); font-weight: 400; }
+        .source-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 26px;
+        }
+        .source-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+        .source-card h3 { margin: 0 0 6px; font-size: 1rem; }
+        .source-card p { margin: 0 0 12px; font-size: 0.84rem; color: var(--text-muted); }
+        .footer-note {
+            margin-top: 22px;
+            padding: 16px 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 860px) {
+            .rank-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>🔥 语言热度对比</h1>
+            <p>「先学哪门？」——先看主流榜单，再结合版本支持周期做决定。</p>
+        </header>
+
+        <div class="toolbar">
+            <a class="btn-secondary" href="programming-languages-tutorial.html">← 返回语言列表</a>
+            <a class="btn-secondary" href="language-versions.html">版本与支持周期</a>
+            <button class="btn-secondary" id="onlyMineBtn">☆ 只看本站收录</button>
+            <span id="metaText" style="color: var(--text-muted); font-size: 0.85rem;"></span>
+        </div>
+
+        <div class="rank-grid" id="rankGrid">
+            <div class="card no-data">正在加载榜单数据…</div>
+        </div>
+
+        <section class="combined" id="combinedSection"></section>
+
+        <div class="source-grid">
+            <div class="source-card">
+                <h3>📊 Stack Overflow 开发者调查</h3>
+                <p>按开发者使用比例统计的年度语言榜单，更贴近实际工程使用。</p>
+                <a href="https://survey.stackoverflow.co/" target="_blank" rel="noopener">查看官方调查 →</a>
+            </div>
+            <div class="source-card">
+                <h3>🐙 GitHub Octoverse</h3>
+                <p>基于 GitHub 仓库与代码量的语言排名，反映开源生态活跃度。</p>
+                <a href="https://octoverse.github.com/" target="_blank" rel="noopener">查看 Octoverse →</a>
+            </div>
+            <div class="source-card">
+                <h3>🧭 TIOBE / PYPL</h3>
+                <p>本页已缓存最近一期的 TIOBE 与 PYPL 榜单数据，可离线查看。</p>
+                <a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE →</a>
+                <a href="https://pypl.github.io/PYPL.html" target="_blank" rel="noopener" style="margin-left:12px;">PYPL →</a>
+            </div>
+        </div>
+
+        <div class="footer-note" id="footerNote">
+            数据为构建时缓存快照，不同榜单的统计口径差异很大，排名仅作参考。
+        </div>
+    </div>
+
+    <script>
+        const SITE_LANGS = ['Python', 'JavaScript', 'Java', 'C++', 'C#', 'Go', 'Rust', 'TypeScript', 'PHP', 'Swift'];
+        const ALIASES = {
+            'C++': ['C++', 'C/C++'],
+            'C#': ['C#', 'C Sharp'],
+            'JavaScript': ['JavaScript', 'JS']
+        };
+
+        let DATA = null;
+        let onlyMine = false;
+
+        const rankGrid = document.getElementById('rankGrid');
+        const combinedSection = document.getElementById('combinedSection');
+        const metaText = document.getElementById('metaText');
+        const onlyMineBtn = document.getElementById('onlyMineBtn');
+
+        function matchesSite(itemName, siteName) {
+            const aliases = ALIASES[siteName] || [siteName];
+            return aliases.some((a) => itemName.toLowerCase() === a.toLowerCase());
+        }
+
+        function isSiteLang(name) {
+            return SITE_LANGS.some((s) => matchesSite(name, s));
+        }
+
+        function normalize(name) {
+            return String(name).toLowerCase().replace(/[\s/]/g, '');
+        }
+
+        function num(value) {
+            const n = parseFloat(String(value).replace('%', ''));
+            return isNaN(n) ? 0 : n;
+        }
+
+        function changeClass(change) {
+            const n = num(change);
+            if (n > 0) return 'up';
+            if (n < 0) return 'down';
+            return 'flat';
+        }
+
+        function renderRankCard(source) {
+            const items = onlyMine
+                ? source.items.filter((i) => isSiteLang(i.language))
+                : source.items;
+            const max = Math.max(...source.items.map((i) => num(i.rating || i.share)), 1);
+
+            const rows = items.map((item) => {
+                const value = item.rating || item.share;
+                const pct = Math.max(2, Math.round((num(value) / max) * 100));
+                return `
+                    <li class="rank-item ${item.rank <= 3 ? 'top3' : ''}">
+                        <span class="rank-no">${item.rank}</span>
+                        <span class="rank-name">${item.language}${isSiteLang(item.language) ? '<span class="star">本站</span>' : ''}</span>
+                        <span class="rank-value">${value}
+                            <span class="change ${changeClass(item.change)}">${item.change || ''}</span>
+                        </span>
+                        <span class="bar-track"><i style="width:${pct}%"></i></span>
+                    </li>
+                `;
+            }).join('');
+
+            return `
+                <section class="rank-card">
+                    <div class="rank-head">
+                        <h2>${source.name}</h2>
+                        <p>${source.note} · <a href="${source.url}" target="_blank" rel="noopener">来源</a></p>
+                    </div>
+                    <ol class="rank-list">${rows || '<li class="rank-item"><span></span><span class="rank-name">暂无数据</span><span></span></li>'}</ol>
+                </section>
+            `;
+        }
+
+        function renderCombined() {
+            const tiobe = DATA.sources.find((s) => s.id === 'tiobe');
+            const pypl = DATA.sources.find((s) => s.id === 'pypl');
+
+            const findRank = (source, siteLang) => {
+                if (!source) return null;
+                return source.items.find((i) => matchesSite(i.language, siteLang)) || null;
+            };
+
+            const rows = SITE_LANGS.map((lang) => {
+                const t = findRank(tiobe, lang);
+                const p = findRank(pypl, lang);
+                return `
+                    <tr>
+                        <td><strong>${lang}</strong></td>
+                        <td>${t ? `<span class="rank-pill">#${t.rank}</span> ${t.rating}` : '<span class="rank-pill na">未上榜</span>'}</td>
+                        <td>${p ? `<span class="rank-pill">#${p.rank}</span> ${p.share}` : '<span class="rank-pill na">未上榜</span>'}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            combinedSection.innerHTML = `
+                <h2>本站 10 门语言在两大榜单的位置</h2>
+                <p>榜单常客与长尾语言并存，选择时除了热度，也要看版本支持与使用场景。</p>
+                <table>
+                    <thead><tr><th>语言</th><th>TIOBE</th><th>PYPL</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            `;
+        }
+
+        function render() {
+            if (!DATA) return;
+            metaText.textContent = `数据快照：${DATA.generatedAt}`;
+            rankGrid.innerHTML = DATA.sources.map(renderRankCard).join('');
+            renderCombined();
+        }
+
+        onlyMineBtn.addEventListener('click', () => {
+            onlyMine = !onlyMine;
+            onlyMineBtn.classList.toggle('active', onlyMine);
+            onlyMineBtn.textContent = onlyMine ? '★ 只看本站收录' : '☆ 只看本站收录';
+            render();
+        });
+
+        async function load() {
+            try {
+                const res = await fetch('data/language-popularity.json', { cache: 'no-cache' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                DATA = await res.json();
+                render();
+            } catch (err) {
+                rankGrid.innerHTML = `<div class="card no-data">榜单数据加载失败：${err.message}</div>`;
+            }
+        }
+
+        load();
+    </script>
+</body>
+</html>

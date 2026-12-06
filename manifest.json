@@ -19,14 +19,14 @@
     "screenshots": [],
     "shortcuts": [
         {
-            "name": "Python教程",
-            "url": "/tutorial-python.html",
-            "description": "学习Python编程语言"
+            "name": "版本与支持周期",
+            "url": "/language-versions.html",
+            "description": "查看语言最新版本与 EOL 日期"
         },
         {
-            "name": "JavaScript教程",
-            "url": "/tutorial-javascript.html",
-            "description": "学习JavaScript编程语言"
+            "name": "多语言对照",
+            "url": "/rosetta-compare.html",
+            "description": "同一任务的多语言实现对比"
         },
         {
             "name": "学习中心",
