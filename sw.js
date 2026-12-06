@@ -3,32 +3,32 @@
  * 支持离线访问和缓存管理
  */
 
-const CACHE_NAME = 'tutorial-cache-v4';
+const CACHE_NAME = 'tutorial-cache-v5';
 const STATIC_ASSETS = [
-    '/programming-languages-tutorial.html',
-    '/tutorial-hub.html',
-    '/learning-paths.html',
-    '/concepts.html',
-    '/language-comparison.html',
-    '/daily-quiz.html',
-    '/offline.html',
-    '/tutorial-style.css',
-    '/tutorial-pages.css',
-    '/tutorial-features.css',
-    '/tutorial-extensions.css',
-    '/tutorial-advanced.css',
-    '/css/runoob-style.css',
-    '/tutorial-common.js',
-    '/tutorial-extensions.js',
-    '/tutorial-advanced.js',
-    '/tutorial-runner.js',
-    '/js/runoob-tutorial.js',
-    '/language-catalog.js',
+    '/pages/programming-languages-tutorial.html',
+    '/pages/tutorial-hub.html',
+    '/pages/learning-paths.html',
+    '/pages/concepts.html',
+    '/pages/language-comparison.html',
+    '/pages/daily-quiz.html',
+    '/pages/offline.html',
+    '/assets/css/tutorial-style.css',
+    '/assets/css/tutorial-pages.css',
+    '/assets/css/tutorial-features.css',
+    '/assets/css/tutorial-extensions.css',
+    '/assets/css/tutorial-advanced.css',
+    '/assets/css/runoob-style.css',
+    '/assets/js/tutorial-common.js',
+    '/assets/js/tutorial-extensions.js',
+    '/assets/js/tutorial-advanced.js',
+    '/assets/js/tutorial-runner.js',
+    '/assets/js/runoob-tutorial.js',
+    '/assets/js/language-catalog.js',
     '/manifest.json',
-    '/favicon.ico',
-    '/badge.png',
-    '/icon-192.png',
-    '/icon-512.png'
+    '/assets/icons/favicon.ico',
+    '/assets/icons/badge.png',
+    '/assets/icons/icon-192.png',
+    '/assets/icons/icon-512.png'
 ];
 
 // 安装事件 - 预缓存静态资源
@@ -77,7 +77,7 @@ self.addEventListener('fetch', (event) => {
             .catch(() => {
                 // 网络失败，返回离线页面
                 if (event.request.destination === 'document') {
-                    return caches.match('/offline.html');
+                    return caches.match('/pages/offline.html');
                 }
             })
     );
@@ -149,8 +149,8 @@ async function syncProgress() {
 self.addEventListener('push', (event) => {
     const options = {
         body: event.data?.text() || '该继续学习啦！',
-        icon: '/favicon.ico',
-        badge: '/badge.png',
+        icon: '/assets/icons/favicon.ico',
+        badge: '/assets/icons/badge.png',
         vibrate: [100, 50, 100],
         data: {
             dateOfArrival: Date.now(),
@@ -173,7 +173,7 @@ self.addEventListener('notificationclick', (event) => {
     
     if (event.action === 'open') {
         event.waitUntil(
-            clients.openWindow('/tutorial-hub.html')
+            clients.openWindow('/pages/tutorial-hub.html')
         );
     }
 });
